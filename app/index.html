@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealPulse BF — Verified Black Friday Deal Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-icon">&#9889;</span>
+        <h1>DealPulse BF</h1>
+      </div>
+      <p class="subtitle">Verified Black Friday &amp; Cyber Monday price checks — every deal checked at its store on 27 November 2026</p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <aside class="filters-sidebar" id="filters-sidebar">
+      <div class="filter-group">
+        <h3>Search</h3>
+        <input type="text" id="search-input" placeholder="Search products or stores..." aria-label="Search deals">
+      </div>
+
+      <div class="filter-group">
+        <h3>Category</h3>
+        <div class="filter-chips" id="category-filters"><!-- Populated by JS --></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Store</h3>
+        <select id="store-filter" aria-label="Filter by store">
+          <option value="">All Stores</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <h3>Minimum Discount</h3>
+        <select id="discount-filter" aria-label="Filter by minimum discount">
+          <option value="0">Any Discount</option>
+          <option value="20">20% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="60">60% off or more</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <h3>Deal Quality</h3>
+        <div class="filter-checkboxes" id="verdict-filters">
+          <label><input type="checkbox" value="new-low" checked> New Low</label>
+          <label><input type="checkbox" value="strong" checked> Strong Deal</label>
+          <label><input type="checkbox" value="routine" checked> Routine Sale</label>
+          <label><input type="checkbox" value="inflated" checked> Inflated / Fake</label>
+        </div>
+      </div>
+
+      <button class="btn-reset" id="reset-filters">Reset All Filters</button>
+    </aside>
+
+    <section class="deals-section">
+      <div class="deals-controls">
+        <div class="results-count" id="results-count">Loading deals...</div>
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select" aria-label="Sort deals">
+            <option value="best">Best Value</option>
+            <option value="discount">Biggest Discount %</option>
+            <option value="price-asc">Lowest Price</option>
+            <option value="recent">Most Recently Checked</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="deals-grid" id="deals-grid"><!-- Rendered by JS --></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="deal-modal" style="display: none;">
+    <div class="modal-content" id="modal-content"><!-- Rendered by JS --></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>DealPulse BF. Each price was checked at its store on 27 November 2026. The site loads nothing over the network; store links open the product page.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="filters.js"></script>
+  <script src="views.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
