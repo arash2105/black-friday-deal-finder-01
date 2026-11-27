@@ -1,5 +1,13 @@
-/* DealPulse BF — dark deal-finder theme, system fonts, no external assets. */
+/* DealPulse BF — dark theme for the deal finder. System fonts only,
+   no external assets, no images. Layout: sidebar filters beside the
+   deals on desktop, one stacked column on phones (900px and under). */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 :root {
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --speed: 0.2s ease;
   --bg: #0f172a;
   --card: #1e293b;
   --line: #334155;
@@ -11,17 +19,12 @@
   --blue: #3b82f6;
   --amber: #f59e0b;
   --red: #ef4444;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius: 8px;
-  --speed: 0.2s ease;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
 body {
-  font-family: var(--sans);
   background: var(--bg);
   color: var(--ink);
+  font-family: var(--sans);
   line-height: 1.5;
   padding-bottom: 3rem;
 }
@@ -41,7 +44,7 @@ body {
 .logo h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; }
 .subtitle { color: var(--ink-dim); font-size: 0.9rem; }
 
-/* Layout: sidebar + deals, single column on phones */
+/* Page layout */
 .main-layout {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -52,7 +55,7 @@ body {
   .main-layout { grid-template-columns: 1fr; }
 }
 
-/* Sidebar */
+/* Sidebar with the filters */
 .filters-sidebar {
   background: var(--card);
   border: 1px solid var(--line);
@@ -66,10 +69,10 @@ body {
 }
 .filter-group { margin-bottom: 1.5rem; }
 .filter-group h3 {
+  color: var(--ink-dim);
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--ink-dim);
   margin-bottom: 0.75rem;
 }
 .filter-group input[type="text"],
@@ -85,24 +88,27 @@ body {
 .filter-group input[type="text"]:focus,
 .filter-group select:focus { outline: none; border-color: var(--accent); }
 
+/* Category chips */
 .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chip {
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 0.4rem 0.75rem;
   border-radius: 20px;
+  padding: 0.4rem 0.75rem;
   font-size: 0.85rem;
+  color: var(--ink-dim);
   cursor: pointer;
   transition: var(--speed);
-  color: var(--ink-dim);
 }
-.chip:hover, .chip.active {
+.chip:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+.chip.active {
   background: var(--accent);
   color: #000;
   border-color: var(--accent);
   font-weight: 600;
 }
 
+/* Verdict checkboxes + reset */
 .filter-checkboxes {
   display: flex;
   flex-direction: column;
@@ -111,21 +117,20 @@ body {
   color: var(--ink-dim);
 }
 .filter-checkboxes label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
-
 .btn-reset {
   width: 100%;
   padding: 0.75rem;
   background: transparent;
   border: 1px solid var(--line);
-  color: var(--ink-dim);
   border-radius: var(--radius);
-  cursor: pointer;
+  color: var(--ink-dim);
   font-size: 0.9rem;
+  cursor: pointer;
   transition: var(--speed);
 }
 .btn-reset:hover { background: var(--line); color: var(--ink); }
 
-/* Deals column */
+/* Results bar above the grid */
 .deals-section { display: flex; flex-direction: column; gap: 1.5rem; }
 .deals-controls {
   display: flex;
@@ -135,26 +140,31 @@ body {
   gap: 0.75rem;
   background: var(--card);
   border: 1px solid var(--line);
-  padding: 1rem 1.5rem;
   border-radius: var(--radius);
+  padding: 1rem 1.5rem;
 }
 .results-count { color: var(--ink-dim); font-size: 0.9rem; }
-.sort-wrapper { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--ink-dim); }
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+}
 .sort-wrapper select {
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 0.5rem;
   border-radius: var(--radius);
+  padding: 0.5rem;
   color: var(--ink);
 }
 
+/* Deal grid and cards */
 .deals-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
-
-/* Deal card */
 .deal-card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -168,15 +178,17 @@ body {
 }
 .deal-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+
+/* Store and category labels on the card */
 .store-badge, .category-badge {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: var(--bg);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
   color: var(--ink-dim);
-  border: 1px solid var(--line);
 }
 .discount-badge {
   background: var(--red);
@@ -187,12 +199,14 @@ body {
   border-radius: 4px;
   white-space: nowrap;
 }
+
 .product-title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .product-title:hover { color: var(--accent); }
 .price-box { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
 .sale-price { font-size: 1.5rem; font-weight: 800; }
 .usual-price { font-size: 1rem; color: var(--ink-dim); text-decoration: line-through; }
 
+/* Verdict tag: green new low, blue strong, amber routine, red inflated */
 .verdict-tag {
   display: inline-flex;
   align-items: center;
@@ -273,11 +287,12 @@ body {
 }
 .modal-close:hover { color: var(--ink); }
 
+/* Cross-store comparison and coupon inside the modal */
 .comparison-box {
   background: var(--bg);
   border: 1px solid var(--line);
-  padding: 1rem;
   border-radius: var(--radius);
+  padding: 1rem;
   margin-top: 1rem;
 }
 .comparison-box h4 {
@@ -300,8 +315,8 @@ body {
 .coupon-box {
   background: rgba(56, 189, 248, 0.1);
   border: 1px dashed var(--accent);
-  padding: 0.75rem;
   border-radius: var(--radius);
+  padding: 0.75rem;
   font-family: monospace;
   font-size: 1rem;
   color: var(--accent);
@@ -309,7 +324,7 @@ body {
 }
 .meta-details { font-size: 0.85rem; color: var(--ink-dim); display: flex; flex-direction: column; gap: 0.25rem; }
 
-/* Empty state + footer */
+/* Empty state and footer */
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
